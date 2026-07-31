@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Giriş Yap - VisaTrack</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "on-primary-fixed-variant": "#304869",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed-dim": "#b0c8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#775a19",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-dim": "#cfdaf1",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdea5",
+                        "outline-variant": "#c4c6cf",
+                        "on-surface": "#111c2c",
+                        "secondary-fixed-dim": "#e9c176",
+                        "inverse-primary": "#b0c8f0",
+                        "on-tertiary-fixed": "#191c1d",
+                        "surface-tint": "#485f82",
+                        "on-secondary-fixed": "#261900",
+                        "surface": "#f9f9ff",
+                        "inverse-surface": "#263142",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#785a1a",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0f2a4a",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d8e3fa",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed": "#d4e3ff",
+                        "tertiary-container": "#272a2b",
+                        "background": "#f9f9ff",
+                        "surface-container-high": "#dee8ff",
+                        "on-background": "#111c2c",
+                        "outline": "#74777f",
+                        "on-tertiary-container": "#8f9192",
+                        "secondary-container": "#fed488",
+                        "on-primary-fixed": "#001c3a",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#d8e3fa",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#43474e",
+                        "tertiary": "#131617",
+                        "on-primary-container": "#7a92b7",
+                        "primary": "#00152f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "32px",
+                        "container-margin": "20px",
+                        "stack-gap": "16px",
+                        "element-gap": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-md-mobile": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-md-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex items-center justify-center p-container-margin">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/30 flex flex-col gap-stack-gap">
+<!-- Logo -->
+<div class="flex flex-col items-center mb-section-padding">
+<img class="w-24 h-24 object-contain mb-4 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUuzToOo9xfGKS1syHjkx3Ul7mTaPS-t1KnOCWiRj3-ryBwR7cBEkKL_bwnmaHWQ1pJbB-3w15rqLfe6hepmhYNOQmDinK3bCgXcidp3DNRfM3KIDyXYHBfu04P7kB5ei6K0L3aM42leurHhyE6LsroowaGRR6fhqal3yeTyc_d2S_PvXfmS7BDyuSsF5tbTSgLOpoQ_zmMqmx1ljqGb0ptokmo5Yrj1xhUvzqULfV6Ep3zYDrI3c-JA"/>
+<h1 class="font-display-lg text-display-lg text-primary text-center tracking-tight">VisaTrack</h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-2">Hesabınıza giriş yapın</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-stack-gap">
+<div class="flex flex-col gap-element-gap">
+<label class="font-label-md text-label-md text-on-surface" for="email">E-posta</label>
+<input class="bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="email" placeholder="ornek@email.com" type="email"/>
+</div>
+<div class="flex flex-col gap-element-gap">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">Şifre</label>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Şifremi Unuttum</a>
+</div>
+<input class="bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="password" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-lg font-label-md text-label-md mt-4 hover:opacity-90 transition-opacity flex justify-center items-center" type="submit">
+                Giriş Yap
+            </button>
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink-0 mx-4 font-label-md text-label-md text-on-surface-variant">Veya</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<button class="w-full border border-primary text-primary py-3 rounded-lg font-label-md text-label-md flex justify-center items-center gap-2 hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">login</span>
+                Google ile Devam Et
+            </button>
+</form>
+<div class="mt-section-padding text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Hesabınız yok mu? <a class="text-primary font-label-md text-label-md hover:underline" href="#">Hesap Oluştur</a>
+</p>
+</div>
+</div>
+</body></html>

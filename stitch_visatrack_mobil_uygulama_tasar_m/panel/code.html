@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>VisaTrack Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e1e3e4",
+                      "on-secondary-fixed-variant": "#5d4201",
+                      "on-primary-fixed-variant": "#304869",
+                      "surface-bright": "#f9f9ff",
+                      "primary-fixed-dim": "#b0c8f0",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#775a19",
+                      "surface-container-low": "#f0f3ff",
+                      "surface-container": "#e7eeff",
+                      "on-tertiary-fixed-variant": "#454748",
+                      "surface-dim": "#cfdaf1",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed": "#ffdea5",
+                      "outline-variant": "#c4c6cf",
+                      "on-surface": "#111c2c",
+                      "secondary-fixed-dim": "#e9c176",
+                      "inverse-primary": "#b0c8f0",
+                      "on-tertiary-fixed": "#191c1d",
+                      "surface-tint": "#485f82",
+                      "on-secondary-fixed": "#261900",
+                      "surface": "#f9f9ff",
+                      "inverse-surface": "#263142",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#785a1a",
+                      "on-error": "#ffffff",
+                      "primary-container": "#0f2a4a",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#d8e3fa",
+                      "inverse-on-surface": "#ebf1ff",
+                      "primary-fixed": "#d4e3ff",
+                      "tertiary-container": "#272a2b",
+                      "background": "#f9f9ff",
+                      "surface-container-high": "#dee8ff",
+                      "on-background": "#111c2c",
+                      "outline": "#74777f",
+                      "on-tertiary-container": "#8f9192",
+                      "secondary-container": "#fed488",
+                      "on-primary-fixed": "#001c3a",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c5c7c8",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d8e3fa",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#43474e",
+                      "tertiary": "#131617",
+                      "on-primary-container": "#7a92b7",
+                      "primary": "#00152f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-padding": "32px",
+                      "container-margin": "20px",
+                      "stack-gap": "16px",
+                      "element-gap": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-md-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md-mobile": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .circular-chart {
+            display: block;
+            margin: 10px auto;
+            max-width: 80%;
+            max-height: 250px;
+        }
+        .circle-bg {
+            fill: none;
+            stroke: #E2E8F0;
+            stroke-width: 3.8;
+        }
+        .circle {
+            fill: none;
+            stroke-width: 2.8;
+            stroke-linecap: round;
+            animation: progress 1s ease-out forwards;
+        }
+        @keyframes progress {
+            0% { stroke-dasharray: 0 100; }
+        }
+        .percentage {
+            fill: #0F2A4A;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 8px;
+            text-anchor: middle;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-16 md:pt-20 pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 md:h-20 max-w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-element-gap hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full p-2 active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="font-display-lg text-display-lg text-primary dark:text-inverse-primary tracking-tight font-display-lg">VisaTrack</div>
+<div class="flex items-center gap-element-gap hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors rounded-full p-2 active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+</header>
+<main class="flex-grow px-container-margin md:max-w-3xl md:mx-auto w-full pt-stack-gap">
+<!-- Greeting -->
+<section class="mb-section-padding">
+<h1 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">Merhaba, Ahmet</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Sürecin planlandığı gibi ilerliyor.</p>
+</section>
+<!-- Active Application Card -->
+<section class="mb-section-padding">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-stack-gap">Aktif Başvuru</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-gap flex flex-col md:flex-row gap-stack-gap items-center md:items-start relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container opacity-5 rounded-bl-[100px] -z-10 pointer-events-none"></div>
+<div class="flex-1 w-full">
+<div class="flex items-center gap-element-gap mb-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A small circular high-quality icon of the flag of Germany, crisp and colorful on a minimalist white background, professional UI design context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP-XfEHJ5ygRu80W49YzCmXcJZFdldwWpkMD1kIPrDBLdTQPkomaPO24u07Ak1FVUszURNTjKPu-AcN8E1nda2jckKQlANpSEZVNfoLlH4hkdMwOxr3HZe6TRrQB5cHYgvPnS6Vk87vsSDzO27Nu6_P2XXALb38e5LAqgQPQr5AApJ5LFP89llC9pqgYX6F9EzIkwEeT4kWWE3MB29pK1-DtyvIUfyW8o_VTEt5o-NYoNvMsXvpjm-gA"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Almanya Turistik Vize</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Schengen Vizesi (C Tipi)</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-element-gap mb-4">
+<div class="bg-[#F8F9FA] rounded-lg p-3 border border-[#E2E8F0]">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Randevu Tarihi</p>
+<p class="font-body-md text-body-md font-semibold text-primary-container">12 Kasım 2024</p>
+</div>
+<div class="bg-[#F8F9FA] rounded-lg p-3 border border-[#E2E8F0]">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Durum</p>
+<p class="font-body-md text-body-md font-semibold text-primary-container">Belge Toplama</p>
+</div>
+</div>
+</div>
+<div class="w-32 h-32 flex flex-col items-center justify-center bg-[#F8F9FA] rounded-xl border border-[#E2E8F0] p-2">
+<svg class="circular-chart w-full h-full" viewbox="0 0 36 36">
+<path class="circle-bg" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<path class="circle stroke-primary-container" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="70, 100"></path>
+<text class="percentage" x="18" y="20.35">%70</text>
+</svg>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Tamamlandı</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Row -->
+<section class="mb-section-padding">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-stack-gap hidden md:block">Hızlı İşlemler</h2>
+<div class="grid grid-cols-4 gap-element-gap">
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container active:bg-[#F8F9FA]">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">description</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Belgeler</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container active:bg-[#F8F9FA]">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">event</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Randevular</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container active:bg-[#F8F9FA]">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">feed</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Formlar</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container active:bg-[#F8F9FA]">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">timeline</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Süreç</span>
+</button>
+</div>
+</section>
+<!-- "Sıradaki Adımlar" List -->
+<section class="mb-section-padding">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-stack-gap">Sıradaki Adımlar</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<ul class="divide-y divide-outline-variant">
+<li class="p-4 flex items-center gap-4 hover:bg-[#F8F9FA] transition-colors cursor-pointer">
+<div class="w-6 h-6 rounded border border-outline-variant flex flex-shrink-0 items-center justify-center bg-surface-container-lowest">
+<!-- Unchecked state -->
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Banka dökümü yükle</h4>
+<p class="font-label-md text-label-md text-on-surface-variant font-normal">Son 3 aya ait ıslak imzalı hesap özeti.</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</li>
+<li class="p-4 flex items-center gap-4 hover:bg-[#F8F9FA] transition-colors cursor-pointer">
+<div class="w-6 h-6 rounded border border-outline-variant flex flex-shrink-0 items-center justify-center bg-surface-container-lowest">
+<!-- Unchecked state -->
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Biyometrik fotoğraf</h4>
+<p class="font-label-md text-label-md text-on-surface-variant font-normal">Schengen standartlarına uygun, güncel fotoğraf.</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+</li>
+<li class="p-4 flex items-center gap-4 hover:bg-[#F8F9FA] transition-colors cursor-pointer opacity-70">
+<div class="w-6 h-6 rounded flex flex-shrink-0 items-center justify-center bg-primary-container text-on-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-md text-body-md font-semibold text-on-surface line-through">Randevu onayı</h4>
+<p class="font-label-md text-label-md text-on-surface-variant font-normal">VFS Global üzerinden randevu onayı alındı.</p>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-16 md:h-20 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline md:hidden">
+<!-- Active Tab: Ana Sayfa -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-2 border-primary dark:border-inverse-primary pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:opacity-80 duration-100 flex-1 h-full">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Ana Sayfa</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:opacity-80 duration-100 flex-1 h-full border-t-2 border-transparent">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">description</span>
+<span class="font-label-md text-label-md">Belgeler</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:opacity-80 duration-100 flex-1 h-full border-t-2 border-transparent">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">event</span>
+<span class="font-label-md text-label-md">Randevular</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:opacity-80 duration-100 flex-1 h-full border-t-2 border-transparent">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">lightbulb</span>
+<span class="font-label-md text-label-md">İpuçları</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors active:opacity-80 duration-100 flex-1 h-full border-t-2 border-transparent">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</button>
+</nav>
+</body></html>
